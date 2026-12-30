@@ -1,33 +1,21 @@
+import Product_Macro
 public import W3C_XML
 public import W3C_XML_Schema_2
 
 extension W3C.XML.Schema.`1` {
 
+    @Memberwise
     public struct ComplexType: Sendable, Hashable {
 
         public var name: String?
 
-        public var content: Content
+        public var content: Content = .empty
 
-        public var attributes: [Attribute.Item]
+        public var attributes: [Attribute.Item] = []
 
-        public var isMixed: Bool
+        public var isMixed: Bool = false
 
-        public var isAbstract: Bool
-
-        public init(
-            name: String? = nil,
-            content: Content = .empty,
-            attributes: [Attribute.Item] = [],
-            isMixed: Bool = false,
-            isAbstract: Bool = false
-        ) {
-            self.name = name
-            self.content = content
-            self.attributes = attributes
-            self.isMixed = isMixed
-            self.isAbstract = isAbstract
-        }
+        public var isAbstract: Bool = false
     }
 }
 

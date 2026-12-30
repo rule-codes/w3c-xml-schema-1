@@ -1,8 +1,10 @@
+import Product_Macro
 public import W3C_XML
 public import W3C_XML_Schema_2
 
 extension W3C.XML.Schema.`1` {
 
+    @Memberwise
     public struct Element: Sendable, Hashable {
 
         public var name: String
@@ -11,35 +13,15 @@ extension W3C.XML.Schema.`1` {
 
         public var form: Form?
 
-        public var isNillable: Bool
+        public var isNillable: Bool = false
 
-        public var isAbstract: Bool
+        public var isAbstract: Bool = false
 
         public var substitutes: W3C.XML.Schema.`2`.QName?
 
         public var `default`: String?
 
         public var fixed: String?
-
-        public init(
-            name: String,
-            type: TypeDefinition? = nil,
-            form: Form? = nil,
-            isNillable: Bool = false,
-            isAbstract: Bool = false,
-            substitutes: W3C.XML.Schema.`2`.QName? = nil,
-            default: String? = nil,
-            fixed: String? = nil
-        ) {
-            self.name = name
-            self.type = type
-            self.form = form
-            self.isNillable = isNillable
-            self.isAbstract = isAbstract
-            self.substitutes = substitutes
-            self.default = `default`
-            self.fixed = fixed
-        }
     }
 }
 
