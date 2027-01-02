@@ -63,7 +63,11 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Left out
 
-The edition: XML Schema Part 1: Structures, second edition, W3C Recommendation of 28 October 2004. Of version 1.1, `override` is read as an import; its assertions, type alternatives and open content are not.
+- The assertions, type alternatives and open content of XML Schema 1.1: the package reads XML Schema Part 1: Structures, second edition of 28 October 2004, and of version 1.1 only `override`, as an import
+- Annotations, identity constraints (`key`, `keyref`, `unique`), notations and the `block` and `final` attributes: they are not kept
+- Checking a document against a schema: the package reads a schema into values and validates nothing
+- Fetching what a schema imports: an import is named, not fetched
 
-- Annotations, identity constraints (`key`, `keyref`, `unique`), notations and the `block` and `final` attributes are not kept.
-- A document is not checked against a schema, and what a schema imports is named, not fetched.
+## Notice
+
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
